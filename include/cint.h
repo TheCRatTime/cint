@@ -79,6 +79,9 @@ cintdef16(short);
 #  define INT16_MAX SHRT_MAX
 # endif /* wrap stdint.h */
 
+#define PFu16 "%hu"
+#define PFi16 "%hd"
+
 #elif INT_MAX == 32767
 cintdef16(int);
 
@@ -88,12 +91,12 @@ cintdef16(int);
 #  define INT16_MAX INT_MAX
 # endif /* wrap stdint.h */
 
+#define PFu16 "%u"
+#define PFi16 "%d"
+
 #else
 # error "Haven't 16-bit type on this platform"
 #endif /* int16 */
-
-#define PFu16 "%u"
-#define PFi16 "%d"
 
 /* int32 */
 
@@ -154,6 +157,11 @@ typedef signed long int64_t;
 # else
 typedef unsigned long uint64;
 typedef signed long int64;
+
+# define INT64_MAX LONG_MAX
+# define INT64_MIN LONG_MIN
+# define UINT64_MAX ULONG_MAX
+
 # endif /* wrap stdint.h */
 
 # define PFu64 "%lu"
@@ -223,6 +231,7 @@ typedef double f64;
 #undef cintdef16
 #undef cintdef8
 #undef cintdef
+#undef cint_i
 #undef cint_u
 #undef cint_sl
 #undef cint_ul
